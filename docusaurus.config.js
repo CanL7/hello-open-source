@@ -163,7 +163,7 @@ const config = {
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
-        additionalLanguages: ['bash', 'git', 'json', 'markdown', 'yaml'],
+        additionalLanguages: ['bash', 'git', 'java', 'json', 'markdown', 'yaml'],
       },
       mermaid: {
         theme: { light: 'neutral', dark: 'forest' },

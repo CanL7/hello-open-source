@@ -21,6 +21,7 @@ const sidebars = {
       items: [
         'learning-path/overview',
         'learning-path/programming-basics',
+        'learning-path/java-basics',
         'learning-path/cs-basics',
         'learning-path/git-github',
         {
