@@ -189,8 +189,20 @@ if (score >= 90) {
     System.out.println("不及格");
 }
 
-// switch — JDK 14+ 支持箭头语法
+// switch — 传统语法，兼容 JDK 8+
 String day = "MON";
+switch (day) {
+    case "MON":
+        System.out.println("周一");
+        break;
+    case "FRI":
+        System.out.println("周五");
+        break;
+    default:
+        System.out.println("其他");
+}
+
+// JDK 14+ 箭头语法（更简洁，无需 break）
 switch (day) {
     case "MON" -> System.out.println("周一");
     case "FRI" -> System.out.println("周五");
@@ -198,7 +210,7 @@ switch (day) {
 }
 ```
 
-**易错点**：传统 switch 不加 `break` 会穿透（fall-through），箭头语法不需要 break。
+**易错点**：传统 switch 不加 `break` 会穿透（fall-through），执行后续所有 case 直到遇到 break。箭头语法自动 break，无需手动添加。
 
 ### 循环
 
@@ -370,6 +382,7 @@ public static int sum(int... nums) {
 sum(1);
 sum(1, 2, 3);
 sum(new int[]{1, 2, 3});
+```
 
 ## 面向对象基础
 
@@ -691,7 +704,7 @@ public void readFile() throws IOException {
 }
 
 // Unchecked 异常：可处理也可不处理
-public void divide(int a, int b) {
+public int divide(int a, int b) {
     if (b == 0) {
         throw new IllegalArgumentException("除数不能为零");
     }
