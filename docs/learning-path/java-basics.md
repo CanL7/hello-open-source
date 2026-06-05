@@ -6,7 +6,7 @@ title: Java 语法基础与易考点
 
 帮助 Java 初学者建立从语法到面向对象的完整认知，兼顾课程复习与期末考试。
 
-💡 前置建议：有任意一门编程语言基础；零基础可先阅读本站[编程基础](/programming-basics)
+💡 前置建议：有任意一门编程语言基础；零基础可先阅读本站[编程基础](./programming-basics)
 
 📌 本文示例兼容 JDK8 \~ JDK21，推荐学习环境 JDK17 LTS，适配高校期末考点。
 
@@ -697,4 +697,4 @@ flowchart TD
 - 用 Java 写一个命令行通讯录或学生成绩管理程序（练手 OOP + 集合 + IO）
 - 进入 JavaWeb 学习（Servlet / JSP → Spring Boot）
 - 给本站贡献一篇 Java 学习踩坑记录或课程笔记
-- 阅读本站的 [编程基础](./programming-basics.md) 和 [计算机基础](./cs-basics.md)，补齐底层认知
+- 阅读本站的 [编程基础](./programming-basics) 和 [计算机基础](./cs-basics)，补齐底层认知
