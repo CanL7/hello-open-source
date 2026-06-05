@@ -6,6 +6,23 @@ title: Java 语法基础与易考点
 
 帮助 Java 初学者建立从语法到面向对象的完整认知，兼顾课程复习与期末考试。
 
+💡 前置建议：有任意一门编程语言基础；零基础可先阅读本站[编程基础](/programming-basics)
+
+📌 本文示例兼容 JDK8 \~ JDK21，推荐学习环境 JDK17 LTS，适配高校期末考点。
+
+## 文档目录
+- [环境准备](#环境准备)
+- [第一个 Java 程序与 main 方法](#第一个-java-程序与-main-方法)
+- [基础语法](#基础语法)
+- [流程控制](#流程控制)
+- [数组与字符串](#数组与字符串)
+- [方法](#方法)
+- [面向对象基础](#面向对象基础)
+- [常用类与集合](#常用类与集合)
+- [异常处理](#异常处理)
+- [文件操作入门](#文件操作入门)
+- [易考点整理](#易考点整理)
+
 ## 适合谁
 
 - 学过变量、循环、函数等编程基础概念，想系统入门 Java 的新手
@@ -38,13 +55,18 @@ javac -version # 应显示版本号
 - **JDK 是开发工具包**（含编译器 javac），JRE 只是运行环境，开发必须装 JDK
 - **环境变量**：安装时勾选"添加到 PATH"，否则手动配 `JAVA_HOME`
 
+> ✅考点：JDK > JRE > JVM
+> - JVM：Java虚拟机，实现跨平台，负责把class字节码转为机器码
+> - JRE：运行环境=JVM+系统基础类库，仅能运行class，无法编译源码
+> - JDK：开发工具包=JRE+javac编译器+调试工具，Java开发必须安装JDK
+
 ### 选择 IDE
 
-| IDE | 特点 |
-|---|---|
-| IntelliJ IDEA Community | 功能最全，推荐。社区版免费。 |
+| IDE                      | 特点                   |
+| ------------------------ | -------------------- |
+| IntelliJ IDEA Community  | 功能最全，推荐。社区版免费。       |
 | VS Code + Extension Pack | 轻量，适合已有 VS Code 的同学。 |
-| Eclipse | 经典老牌，部分学校机房在用。 |
+| Eclipse                  | 经典老牌，部分学校机房在用。       |
 
 **建议**：新手直接用 IDEA，少折腾配置，把精力放在语法上。
 
@@ -68,12 +90,12 @@ java HelloWorld          # 运行（不要带 .class）
 
 **main 方法签名拆解**：
 
-| 关键字 | 含义 | 易考点 |
-|---|---|---|
-| `public` | 必须 public，JVM 要从外部调用 | 写错访问修饰符程序能编译但运行报错 |
-| `static` | JVM 无需创建对象即可调用 | 常考：为什么 main 是 static |
-| `void` | 没有返回值 | |
-| `String[] args` | 接收命令行参数 | 数组名可以不叫 args，但类型不能变 |
+| 关键字             | 含义                   | 易考点                  |
+| --------------- | -------------------- | -------------------- |
+| `public`        | 必须 public，JVM 要从外部调用 | 写错访问修饰符程序能编译但运行报错    |
+| `static`        | JVM 无需创建对象即可调用       | 常考：为什么 main 是 static |
+| `void`          | 没有返回值                |                      |
+| `String[] args` | 接收命令行参数              | 数组名可以不叫 args，但类型不能变  |
 
 ```java
 // 命令行参数示例
@@ -95,12 +117,14 @@ float f = 3.14f;        // 4 字节，必须加 f
 double d = 3.14;        // 8 字节，默认浮点类型
 char c = 'A';           // 2 字节，Unicode
 boolean flag = true;    // 只有 true / false
+final double PI = 3.1415926; // final常量，全大写命名，不可修改
 
 // 引用类型
 String name = "Hello";  // String 不是基本类型，是对象
 ```
 
 **易错点**：
+
 - `float` 不加 `f` 编译报错，因为小数默认是 `double`
 - `long` 不加 `L` 字面量在 int 范围内不报错，但超出就报错
 - `char` 用单引号，`String` 用双引号
@@ -146,7 +170,9 @@ int z = ++x;    // z=3, x=3（先自增后赋值）
 System.out.println("结果是：" + 42);  // 结果是：42
 ```
 
-**易错点**：`==` 比较基本类型是比值，比较引用类型是比地址。字符串比较用 `equals()`。
+**易错点**：
+- `==` 比较基本类型是比值，比较引用类型是比地址。字符串比较用 `equals()`。
+- `短路运算`：&& 前面为 false 时后面不执行；|| 前面为 true 时后面不执行。
 
 ## 流程控制
 
@@ -204,24 +230,26 @@ do { } while (condition);
 ### 数组
 
 ```java
+import java.util.Arrays;
+
 // 声明 + 初始化
 int[] nums = new int[5];        // 默认全是 0
 int[] nums2 = {1, 2, 3, 4, 5}; // 直接赋值
-
+int[] nums3 = new int[]{1, 2, 3}; // 完整静态写法
 // 二维数组
 int[][] matrix = {{1, 2}, {3, 4}};
-
 // 遍历
 for (int i = 0; i < nums.length; i++) {   // length 是属性，不是方法
     System.out.println(nums[i]);
 }
-
 // 排序
-import java.util.Arrays;
 Arrays.sort(nums);
+// 打印数组内容
+System.out.println(Arrays.toString(nums));
 ```
 
 **易错点**：
+
 - `length` 是属性（无括号），字符串的 `length()` 是方法（有括号）
 - 数组越界 `ArrayIndexOutOfBoundsException` 是运行时异常
 - `Arrays.toString(arr)` 打印数组内容，直接 `System.out.println(arr)` 打印的是地址
@@ -247,9 +275,11 @@ s1.contains("ll");              // true
 ```
 
 **易错点**：
+
 - `==` 比较地址，`equals()` 比较内容 — 这是期末考试必考
 - `String` 是不可变对象，所有方法返回新字符串，原字符串不变
 - `substring(0, 2)` 取索引 0 和 1，不包含索引 2
+- `常量池`：s1==s2 为 true 是因为复用了常量池中的同一个对象
 
 ### StringBuilder（可变字符串）
 
@@ -291,9 +321,36 @@ public int max(int a, int b, int c) { /* ... */ }
 **Java 只有值传递**。基本类型传值，引用类型传地址的拷贝：
 
 ```java
-void change(int x) { x = 10; }          // 不影响外部变量
-void change(int[] arr) { arr[0] = 10; } // 影响数组内容（因为 arr 指向同一对象）
+public class Test {
+    // 基本数据类型：拷贝数值，不影响实参
+    public static void changeNum(int n) { n = 100; }
+    // 引用类型：拷贝地址值，指向同一个堆对象，修改内部属性生效
+    public static void changeArr(int[] arr) { arr[0] = 999; }
+    
+    public static void main(String[] args) {
+        int a = 10;
+        changeNum(a);
+        System.out.println(a); // 10，不变
+        
+        int[] arr = {1, 2};
+        changeArr(arr);
+        System.out.println(arr[0]); // 999，修改成功
+    }
+}
 ```
+
+### 可变参数
+```java
+// 可变参数本质是数组，必须放在参数列表最后一位
+public static int sum(int... nums) {
+    int res = 0;
+    for (int i : nums) res += i;
+    return res;
+}
+// 调用方式
+sum(1);
+sum(1, 2, 3);
+sum(new int[]{1, 2, 3});
 
 ## 面向对象基础
 
@@ -325,6 +382,7 @@ stu.getName();  // "张三"
 ```
 
 **易错点**：
+
 - 构造方法名与类名完全相同，大小写要一致
 - 一旦自定义了有参构造，默认无参构造消失，需要时手动补上
 - `this` 用于区分成员变量和局部变量同名的情况
@@ -333,12 +391,12 @@ stu.getName();  // "张三"
 
 `private` 修饰属性 → `public` 的 getter/setter 控制访问。核心原则：数据隐藏，通过方法暴露。
 
-| 修饰符 | 同类 | 同包 | 子类 | 任何 |
-|---|---|---|---|---|
-| `private` | ✓ | | | |
-| 默认（无修饰符） | ✓ | ✓ | | |
-| `protected` | ✓ | ✓ | ✓ | |
-| `public` | ✓ | ✓ | ✓ | ✓ |
+| 修饰符         | 同类  | 同包  | 子类  | 任何  |
+| ----------- | --- | --- | --- | --- |
+| `private`   | ✓   |     |     |     |
+| 默认（无修饰符）    | ✓   | ✓   |     |     |
+| `protected` | ✓   | ✓   | ✓   |     |
+| `public`    | ✓   | ✓   | ✓   | ✓   |
 
 ### 继承
 
@@ -359,6 +417,7 @@ dog.bark();  // 自己的方法
 ```
 
 **易错点**：
+
 - Java 不支持多继承（一个类只能有一个父类），但可以实现多个接口
 - `private` 成员不被继承
 - 子类构造方法默认调用父类无参构造 `super()`，如果父类没有无参构造则必须显式调用 `super(参数)`
@@ -378,6 +437,7 @@ if (dog instanceof Dog) {
 ```
 
 **易错点**：
+
 - 成员变量看左边（引用类型），方法看右边（实际对象）
 - 向下转型前必须 `instanceof` 检查，否则可能 `ClassCastException`
 
@@ -390,13 +450,13 @@ public void eat() {
 }
 ```
 
-| | 重载 Overload | 重写 Override |
-|---|---|---|
-| 位置 | 同一个类 | 父子类 |
-| 方法名 | 相同 | 相同 |
-| 参数 | 必须不同 | 必须相同 |
-| 返回值 | 可以不同 | 相同或子类 |
-| 访问权限 | 无限制 | 不能更严格 |
+|      | 重载 Overload | 重写 Override |
+| ---- | ----------- | ----------- |
+| 位置   | 同一个类        | 父子类         |
+| 方法名  | 相同          | 相同          |
+| 参数   | 必须不同        | 必须相同        |
+| 返回值  | 可以不同        | 相同或子类       |
+| 访问权限 | 无限制         | 不能更严格       |
 
 ### abstract 与 interface
 
@@ -423,13 +483,13 @@ class Circle extends Shape implements Drawable {
 }
 ```
 
-| | abstract 类 | interface |
-|---|---|---|
-| 实例化 | 不能 | 不能 |
-| 构造方法 | 有 | 没有 |
-| 普通方法 | 可以有 | JDK 8+ 可用 default |
-| 继承 | 单继承 extends | 多实现 implements |
-| 用途 | "是什么"（is-a） | "能做什么"（can-do） |
+|      | abstract 类  | interface         |
+| ---- | ----------- | ----------------- |
+| 实例化  | 不能          | 不能                |
+| 构造方法 | 有           | 没有                |
+| 普通方法 | 可以有         | JDK 8+ 可用 default |
+| 继承   | 单继承 extends | 多实现 implements    |
+| 用途   | "是什么"（is-a） | "能做什么"（can-do）    |
 
 ## 常用类与集合
 
@@ -446,6 +506,9 @@ int n = num;            // 自动拆箱：Integer → int
 int x = Integer.parseInt("42");
 String s = Integer.toString(42);
 ```
+> ⚠️易错：
+> - Integer缓存范围：-128 ~ 127，超出范围会新建对象
+> - `Integer num = null; int n = num;` 会抛出NullPointerException
 
 ### ArrayList — 可变数组
 
@@ -468,6 +531,7 @@ for (String item : list) {
 ```
 
 **易错点**：
+
 - `ArrayList` 不能存基本类型，必须用包装类：`ArrayList<Integer>` 而非 `ArrayList<int>`
 - `size()` 是方法，数组的 `length` 是属性 — 考试经常混淆出题
 
@@ -517,6 +581,7 @@ try {
 ```
 
 **易错点**：
+
 - catch 块顺序：子类异常在前，父类异常在后
 - `finally` 在 `return` 之前执行（但 `System.exit(0)` 可以阻止）
 - 考试常考：try 中有 return，finally 也会执行
@@ -533,13 +598,13 @@ public void readFile() throws IOException {
 
 ### 常见异常速查
 
-| 异常 | 场景 |
-|---|---|
-| `NullPointerException` | 对 null 调用方法/属性 |
-| `ArrayIndexOutOfBoundsException` | 数组索引越界 |
-| `ArithmeticException` | 除以零（整数） |
-| `NumberFormatException` | 字符串转数字格式不对 |
-| `ClassCastException` | 类型转换错误 |
+| 异常                               | 场景             |
+| -------------------------------- | -------------- |
+| `NullPointerException`           | 对 null 调用方法/属性 |
+| `ArrayIndexOutOfBoundsException` | 数组索引越界         |
+| `ArithmeticException`            | 除以零（整数）        |
+| `NumberFormatException`          | 字符串转数字格式不对     |
+| `ClassCastException`             | 类型转换错误         |
 
 ## 文件操作入门
 
@@ -566,15 +631,18 @@ try (BufferedReader reader = new BufferedReader(new FileReader("input.txt"))) {
 ```java
 import java.io.BufferedWriter;
 import java.io.FileWriter;
-
+import java.io.IOException;
 try (BufferedWriter writer = new BufferedWriter(new FileWriter("output.txt"))) {
     writer.write("Hello, Java IO!");
     writer.newLine();
     writer.write("第二行");
+} catch (IOException e) {
+    e.printStackTrace();
 }
 ```
 
 **易错点**：
+
 - 必须处理 `IOException`（checked exception，编译期强制）
 - 用 try-with-resources 替代手动 close，考试喜欢考资源泄露
 - `FileWriter` 默认覆盖，追加模式用 `new FileWriter("file", true)`
@@ -583,21 +651,21 @@ try (BufferedWriter writer = new BufferedWriter(new FileWriter("output.txt"))) {
 
 按考试出现频率排列：
 
-| 优先级 | 考点 | 一句话提醒 |
-|---|---|---|
-| ★★★ | `==` vs `equals()` | 基本类型比值，引用类型比地址。String 比较用 equals |
-| ★★★ | 方法重载 vs 重写 | 重载看参数，重写看父子类 |
-| ★★★ | 访问修饰符范围 | private < 默认 < protected < public |
-| ★★★ | String 不可变 | 所有修改操作返回新字符串 |
-| ★★☆ | 向上转型与多态 | 父类引用指向子类对象，方法看右边 |
-| ★★☆ | 异常 catch 顺序 | 子类在前，父类在后 |
-| ★★☆ | finally 执行时机 | return 前执行，除非 System.exit |
-| ★★☆ | 构造方法 | 与类同名，无返回值，有参构造覆盖无参 |
-| ★★☆ | this 与 super | this 指当前对象，super 指父类 |
-| ★☆☆ | 自动装箱拆箱 | Integer 和 int 自动互转，但 null 拆箱会 NPE |
-| ★☆☆ | 数组 length vs 集合 size() | 属性 vs 方法，混淆必丢分 |
-| ★☆☆ | abstract vs interface | 单继承 vs 多实现，构造方法有无 |
-| ★☆☆ | `ArrayList<int>` 不合法 | 泛型不支持基本类型 |
+| 优先级 | 考点                     | 一句话提醒                             |
+| --- | ---------------------- | --------------------------------- |
+| ★★★ | `==` vs `equals()`     | 基本类型比值，引用类型比地址。String 比较用 equals  |
+| ★★★ | 方法重载 vs 重写             | 重载看参数，重写看父子类                      |
+| ★★★ | 访问修饰符范围                | private < 默认 < protected < public |
+| ★★★ | String 不可变             | 所有修改操作返回新字符串                      |
+| ★★☆ | 向上转型与多态                | 父类引用指向子类对象，方法看右边                  |
+| ★★☆ | 异常 catch 顺序            | 子类在前，父类在后                         |
+| ★★☆ | finally 执行时机           | return 前执行，除非 System.exit         |
+| ★★☆ | 构造方法                   | 与类同名，无返回值，有参构造覆盖无参                |
+| ★★☆ | this 与 super           | this 指当前对象，super 指父类              |
+| ★☆☆ | 自动装箱拆箱                 | Integer 和 int 自动互转，但 null 拆箱会 NPE |
+| ★☆☆ | 数组 length vs 集合 size() | 属性 vs 方法，混淆必丢分                    |
+| ★☆☆ | abstract vs interface  | 单继承 vs 多实现，构造方法有无                 |
+| ★☆☆ | `ArrayList<int>` 不合法   | 泛型不支持基本类型                         |
 
 ## 学习路线建议
 
