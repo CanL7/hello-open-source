@@ -281,6 +281,25 @@ s1.contains("ll");              // true
 - `substring(0, 2)` 取索引 0 和 1，不包含索引 2
 - `常量池`：s1==s2 为 true 是因为复用了常量池中的同一个对象
 
+**深入理解 `==` vs `equals()`**：
+
+| 比较方式 | 基本类型 | 引用类型 | String 示例 |
+| :--- | :--- | :--- | :--- |
+| `==` | 比较值 | 比较内存地址 | `s1 == s2` → true（常量池），`s1 == s3` → false（new 创建新对象） |
+| `equals()` | 不适用 | 比较内容（需重写） | `s1.equals(s3)` → true（内容相同） |
+
+```java
+String s1 = "hello";      // 存常量池
+String s2 = "hello";      // 复用常量池同一对象
+String s3 = new String("hello");  // 堆上新建对象
+String s4 = s3.intern();  // 放入常量池并返回引用
+
+s1 == s2;   // true（同一地址）
+s1 == s3;   // false（不同地址）
+s1 == s4;   // true（常量池）
+s1.equals(s3); // true（内容相同）
+```
+
 ### StringBuilder（可变字符串）
 
 ```java
@@ -402,18 +421,18 @@ stu.getName();  // "张三"
 
 ```java
 // extends：Java 单继承
-public class Animal {
+class Animal {
     protected String name;
     public void eat() { System.out.println("吃东西"); }
 }
 
-public class Dog extends Animal {
+class Dog extends Animal {
     public void bark() { System.out.println(name + "汪汪叫"); }
 }
 
 Dog dog = new Dog();
 dog.eat();   // 继承来的方法
-dog.bark();  // 自己的方法
+dog.bark();  // 子类特有方法
 ```
 
 **易错点**：
@@ -422,11 +441,61 @@ dog.bark();  // 自己的方法
 - `private` 成员不被继承
 - 子类构造方法默认调用父类无参构造 `super()`，如果父类没有无参构造则必须显式调用 `super(参数)`
 
+**深入理解继承与 super**：
+
+```java
+class Animal {
+    protected String name;
+    
+    public Animal(String name) {
+        this.name = name;
+        System.out.println("Animal 构造");
+    }
+    
+    public void eat() { System.out.println(name + "吃东西"); }
+}
+
+class Dog extends Animal {
+    public Dog(String name) {
+        super(name);  // 必须放在第一行，调用父类构造
+        System.out.println("Dog 构造");
+    }
+    
+    @Override
+    public void eat() {
+        super.eat();   // 调用父类方法
+        System.out.println("狗在吃骨头");
+    }
+}
+
+// 创建对象时构造方法链：先父类后子类
+Dog dog = new Dog("旺财");
+// 输出：Animal 构造 → Dog 构造
+dog.eat();
+// 输出：旺财吃东西 → 狗在吃骨头
+```
+
+| 关键字 | 含义 | 使用场景 |
+| :--- | :--- | :--- |
+| `this` | 当前对象引用 | 区分同名变量、调用本类其他构造 |
+| `super` | 父类对象引用 | 调用父类构造、访问父类成员 |
+
 ### 多态
 
 ```java
+class Animal {
+    protected String name;
+    public void eat() { System.out.println("吃东西"); }
+}
+
+class Dog extends Animal {
+    @Override
+    public void eat() { System.out.println(name + "在吃骨头"); }
+    public void bark() { System.out.println(name + "汪汪叫"); }
+}
+
 Animal dog = new Dog();   // 父类引用 → 子类对象（向上转型）
-dog.eat();                 // 调用 Dog 重写的 eat()（方法）
+dog.eat();                 // 调用 Dog 重写的 eat()（多态）
 // dog.bark();             // 编译错误！父类引用只能调用父类有的方法
 
 // instanceof 判断实际类型
@@ -598,13 +667,42 @@ public void readFile() throws IOException {
 
 ### 常见异常速查
 
-| 异常                               | 场景             |
-| -------------------------------- | -------------- |
-| `NullPointerException`           | 对 null 调用方法/属性 |
-| `ArrayIndexOutOfBoundsException` | 数组索引越界         |
-| `ArithmeticException`            | 除以零（整数）        |
-| `NumberFormatException`          | 字符串转数字格式不对     |
-| `ClassCastException`             | 类型转换错误         |
+| 异常                               | 场景             | 类型 |
+| -------------------------------- | -------------- | --- |
+| `NullPointerException`           | 对 null 调用方法/属性 | unchecked |
+| `ArrayIndexOutOfBoundsException` | 数组索引越界         | unchecked |
+| `ArithmeticException`            | 除以零（整数）        | unchecked |
+| `NumberFormatException`          | 字符串转数字格式不对     | unchecked |
+| `ClassCastException`             | 类型转换错误         | unchecked |
+| `IOException`                    | IO 操作失败          | checked |
+| `SQLException`                   | 数据库操作失败        | checked |
+
+**深入理解异常分类**：
+
+| 类型 | 继承关系 | 处理要求 | 示例 |
+| :--- | :--- | :--- | :--- |
+| **Checked（编译时异常）** | `Exception`（不含 RuntimeException） | 必须捕获或声明 throws | `IOException`, `SQLException` |
+| **Unchecked（运行时异常）** | `RuntimeException` 及其子类 | 可选处理 | `NullPointerException`, `ArrayIndexOutOfBoundsException` |
+
+```java
+// Checked 异常：必须处理（catch 或 throws）
+public void readFile() throws IOException {
+    FileReader reader = new FileReader("file.txt");
+}
+
+// Unchecked 异常：可处理也可不处理
+public void divide(int a, int b) {
+    if (b == 0) {
+        throw new IllegalArgumentException("除数不能为零");
+    }
+    return a / b;
+}
+```
+
+**异常处理原则**：
+- 能用 if 检查避免的异常，就不要用 try-catch
+- 不要捕获 `Exception` 大而化之，要针对性捕获具体异常
+- 资源类（文件、连接）用 try-with-resources 自动关闭
 
 ## 文件操作入门
 
